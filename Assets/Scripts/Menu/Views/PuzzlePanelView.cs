@@ -1,5 +1,5 @@
+using Jigsawgram.Core;
 using System;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,17 +16,14 @@ namespace Jigsawgram.UI
         [SerializeField] private GameObject puzzlePrefab;
 
         private UiViewPool<PuzzleItemView> _pool;
-        private Action _onBack;
-        private Action<PuzzleModel> _onPuzzleSelected;
-        private readonly Dictionary<PuzzleAccessType, string> _badgeCache = new Dictionary<PuzzleAccessType, string>();
+        private Action<Puzzle<Sprite>> _onPuzzleSelected;
 
         public string Id => windowId;
         public bool IsOverlay => false;
         public GameObject Root => puzzlePanel != null ? puzzlePanel.gameObject : gameObject;
 
-        public void Bind(Action onShowCategories, Action<PuzzleModel> onPuzzleSelected)
+        public void Bind(Action onShowCategories, Action<Puzzle<Sprite>> onPuzzleSelected)
         {
-            _onBack = onShowCategories;
             _onPuzzleSelected = onPuzzleSelected;
 
             if (backButton != null)
@@ -41,7 +38,7 @@ namespace Jigsawgram.UI
             if (puzzlePanel != null) puzzlePanel.gameObject.SetActive(isActive);
         }
 
-        public void RenderPuzzles(PuzzleCategoryModel category)
+        public void RenderPuzzles(PuzzleCategory<Sprite> category)
         {
             if (categoryTitle != null) categoryTitle.text = category != null ? category.Name : string.Empty;
 
@@ -60,7 +57,7 @@ namespace Jigsawgram.UI
                 if (rect != null) rect.localScale = Vector3.one;
 
                 var badge = ResolveBadge(puzzle);
-                var viewSprite = puzzle.ViewSprite;
+                var viewSprite = puzzle.Preview;
 
                 view.Render(viewSprite, badge, () => _onPuzzleSelected?.Invoke(puzzle));
             }
@@ -86,24 +83,15 @@ namespace Jigsawgram.UI
             _pool = new UiViewPool<PuzzleItemView>(viewPrefab, puzzleContent);
         }
 
-        private string ResolveBadge(PuzzleModel puzzle)
+        private static string ResolveBadge(Puzzle<Sprite> puzzle)
         {
-            var type = puzzle.AccessType;
-            if (_badgeCache.TryGetValue(type, out var cached))
-            {
-                return cached;
-            }
-
-            var badge = type switch
+            return puzzle.AccessType switch
             {
                 PuzzleAccessType.Free => "Free",
                 PuzzleAccessType.Ads => "Ad",
                 PuzzleAccessType.Paywall => $"{puzzle.Price}$",
                 _ => string.Empty
             };
-
-            _badgeCache[type] = badge;
-            return badge;
         }
     }
 }

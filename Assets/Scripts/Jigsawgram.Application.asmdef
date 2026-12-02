@@ -1,0 +1,10 @@
+{
+    "name": "Jigsawgram.Application",
+    "references": [
+        "Jigsawgram.Core",
+        "Zenject",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "noEngineReferences": false
+}

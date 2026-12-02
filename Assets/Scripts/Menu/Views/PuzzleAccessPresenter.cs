@@ -1,3 +1,5 @@
+using UnityEngine;
+using Jigsawgram.Core;
 using System.Collections.Generic;
 
 namespace Jigsawgram.UI
@@ -21,7 +23,7 @@ namespace Jigsawgram.UI
             _fallback = fallback;
         }
 
-        public PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle)
+        public PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle)
         {
             var type = puzzle != null ? puzzle.AccessType : PuzzleAccessType.Free;
             if (!_policies.TryGetValue(type, out var policy)) policy = _fallback;

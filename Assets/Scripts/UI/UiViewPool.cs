@@ -8,6 +8,7 @@ namespace Jigsawgram.UI
         private readonly T _prefab;
         private readonly RectTransform _parent;
         private readonly List<T> _items = new();
+        private int _activeCount;
 
         public UiViewPool(T prefab, RectTransform parent)
         {
@@ -17,29 +18,26 @@ namespace Jigsawgram.UI
 
         public T Get()
         {
-            for (var i = 0; i < _items.Count; i++)
-            {
-                var item = _items[i];
-                if (item != null && !item.gameObject.activeSelf)
-                {
-                    item.gameObject.SetActive(true);
-                    item.transform.SetAsLastSibling();
-                    return item;
-                }
-            }
+            if (_activeCount == _items.Count)
+                _items.Add(Object.Instantiate(_prefab, _parent));
 
-            var instance = Object.Instantiate(_prefab, _parent);
-            _items.Add(instance);
-            return instance;
+            var item = _items[_activeCount];
+            if (item == null)
+                _items[_activeCount] = item = Object.Instantiate(_prefab, _parent);
+
+            _activeCount++;
+            item.gameObject.SetActive(true);
+            return item;
         }
 
         public void ReleaseAll()
         {
-            for (var i = 0; i < _items.Count; i++)
+            for (var i = 0; i < _activeCount; i++)
             {
                 var item = _items[i];
                 if (item != null) item.gameObject.SetActive(false);
             }
+            _activeCount = 0;
         }
     }
 }

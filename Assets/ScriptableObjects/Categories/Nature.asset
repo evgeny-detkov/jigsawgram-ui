@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe49d1fa8464ab98a7f86b307669369, type: 3}
+  m_Name: Nature
+  m_EditorClassIdentifier: 
+  category:
+    id: nature
+    name: Nature
+    puzzleResList:
+    - id: 1
+      viewSprite: {fileID: 21300000, guid: a50584c04f999284fb0726ed88f59294, type: 3}
+      accessType: 0
+      price: 0
+    - id: 2
+      viewSprite: {fileID: 21300000, guid: 6c0b759029a86564cbcd1a8514ea1e69, type: 3}
+      accessType: 0
+      price: 0
+    - id: 3
+      viewSprite: {fileID: 21300000, guid: 4958f3e4e3008d94a81b095c9254a3bf, type: 3}
+      accessType: 0
+      price: 0
+    - id: 4
+      viewSprite: {fileID: 21300000, guid: e7301bb845dec5d4594ee3fbf05501d7, type: 3}
+      accessType: 1
+      price: 1.99
+    - id: 5
+      viewSprite: {fileID: 21300000, guid: dc2814833b5525d4cad98d98de15d700, type: 3}
+      accessType: 1
+      price: 1.99
+    - id: 6
+      viewSprite: {fileID: 21300000, guid: 8459ce9c4f8280746b6dfc214f8f1c10, type: 3}
+      accessType: 1
+      price: 1.99
+    - id: 7
+      viewSprite: {fileID: 21300000, guid: ec438007f8393414aa713024924f3f2f, type: 3}
+      accessType: 2
+      price: 0
+    - id: 8
+      viewSprite: {fileID: 21300000, guid: 219ac8f76b94ef44f81c42d9a39f44db, type: 3}
+      accessType: 2
+      price: 0
+    - id: 9
+      viewSprite: {fileID: 21300000, guid: 38a20427917dd0b4da55aab0981deb66, type: 3}
+      accessType: 2
+      price: 0
+    - id: 10
+      viewSprite: {fileID: 21300000, guid: cdf1a24662849224d80609ede023e145, type: 3}
+      accessType: 0
+      price: 0

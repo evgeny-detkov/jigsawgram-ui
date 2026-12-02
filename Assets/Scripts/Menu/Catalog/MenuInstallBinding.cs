@@ -5,27 +5,11 @@ namespace Jigsawgram.UI
 {
     public static class MenuInstallBinding
     {
-        public static void BindResources(DiContainer container, ref PuzzleImageDatabase db, ref ResourceSettings settings)
+        public static void BindResources(DiContainer container, PuzzleImageDatabase db)
         {
-            if (db == null)
-            {
-                db = Resources.Load<PuzzleImageDatabase>("Databases/PuzzleImageDatabase");
-            }
-
-            if (settings == null)
-            {
-                settings = ScriptableObject.CreateInstance<ResourceSettings>();
-            }
-
-            if (!container.HasBinding<PuzzleImageDatabase>())
-            {
-                container.BindInstance(db);
-            }
-
-            if (!container.HasBinding<ResourceSettings>())
-            {
-                container.BindInstance(settings);
-            }
+            if (container.HasBinding<PuzzleImageDatabase>()) return;
+            if (db == null) db = Resources.Load<PuzzleImageDatabase>("Databases/PuzzleImageDatabase");
+            if (db != null) container.BindInstance(db);
         }
     }
 }

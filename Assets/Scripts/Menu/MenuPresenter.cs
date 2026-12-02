@@ -1,30 +1,28 @@
-using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
+using Jigsawgram.Core;
 using UnityEngine;
 
 namespace Jigsawgram.UI
 {
     public class MenuPresenter
     {
-        private readonly CatalogService _catalogService;
+        private readonly PuzzleCatalog<Sprite> _catalog;
         private readonly WindowManager _windowManager;
         private readonly PuzzleAccessPresenter _accessPresenter;
         private readonly CategoryPanelView _categoryView;
         private readonly PuzzlePanelView _puzzleView;
         private readonly DialogPanelView _dialogView;
 
-        private CatalogModel _catalog;
-        private PuzzleCategoryModel _currentCategory;
+        private PuzzleCategory<Sprite> _currentCategory;
 
         public MenuPresenter(
-            CatalogService catalogService,
+            PuzzleCatalog<Sprite> catalog,
             WindowManager windowManager,
             PuzzleAccessPresenter accessPresenter,
             CategoryPanelView categoryView,
             PuzzlePanelView puzzleView,
             DialogPanelView dialogView)
         {
-            _catalogService = catalogService;
+            _catalog = catalog;
             _windowManager = windowManager;
             _accessPresenter = accessPresenter;
             _categoryView = categoryView;
@@ -32,9 +30,9 @@ namespace Jigsawgram.UI
             _dialogView = dialogView;
         }
 
-        public async UniTask InitializeAsync()
+        public void Initialize()
         {
-            if (_catalogService == null || _windowManager == null ||
+            if (_catalog == null || _windowManager == null ||
                 _categoryView == null || _puzzleView == null || _dialogView == null)
             {
                 Debug.LogError("MenuPresenter is missing dependencies. Ensure all views and services are assigned.");
@@ -43,9 +41,6 @@ namespace Jigsawgram.UI
 
             _categoryView.Bind(OnCategorySelected);
             _puzzleView.Bind(ShowCategories, OnPuzzleSelected);
-
-            _catalog = await _catalogService.LoadCatalogAsync();
-            _catalog ??= new CatalogModel(new List<PuzzleCategoryModel>());
 
             ShowCategories();
         }
@@ -59,7 +54,7 @@ namespace Jigsawgram.UI
             _categoryView.RenderCategories(_catalog.Categories);
         }
 
-        private void OnCategorySelected(PuzzleCategoryModel category)
+        private void OnCategorySelected(PuzzleCategory<Sprite> category)
         {
             if (category == null || _puzzleView == null || _windowManager == null || _dialogView == null) return;
 
@@ -69,7 +64,7 @@ namespace Jigsawgram.UI
             _puzzleView.RenderPuzzles(category);
         }
 
-        private void OnPuzzleSelected(PuzzleModel puzzle)
+        private void OnPuzzleSelected(Puzzle<Sprite> puzzle)
         {
             if (_currentCategory == null || puzzle == null || _dialogView == null || _windowManager == null) return;
 

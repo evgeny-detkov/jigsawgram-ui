@@ -1,3 +1,4 @@
+using Jigsawgram.Core;
 using System;
 using TMPro;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace Jigsawgram.UI
         public bool IsOverlay => true;
         public GameObject Root => dialogRoot != null ? dialogRoot : gameObject;
 
-        public void ShowDialog(PuzzleCategoryModel category, PuzzleModel puzzle, PuzzleAccessViewData viewData,
+        public void ShowDialog(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle, PuzzleAccessViewData viewData,
             Action onPrimary)
         {
             if (dialogRoot == null || dialogBody == null || dialogPrimaryLabel == null) return;
@@ -29,7 +30,7 @@ namespace Jigsawgram.UI
             dialogBody.text = viewData != null ? viewData.Body : string.Empty;
             dialogPrimaryLabel.text = viewData != null ? viewData.Primary : string.Empty;
 
-            if (viewImage != null) viewImage.sprite = puzzle.ViewSprite;
+            if (viewImage != null) viewImage.sprite = puzzle.Preview;
 
             if (dialogPrimaryButton != null)
             {

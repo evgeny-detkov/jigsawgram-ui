@@ -1,3 +1,4 @@
+using Jigsawgram.Core;
 using UnityEngine;
 using Zenject;
 
@@ -6,7 +7,6 @@ namespace Jigsawgram.UI
     public class MenuInstaller : MonoInstaller
     {
         [Header("Images")] [SerializeField] private PuzzleImageDatabase imageDatabase;
-        [SerializeField] private ResourceSettings resourceSettings;
 
         [Header("Views")] [SerializeField] private CategoryPanelView categoryPanelView;
         [SerializeField] private PuzzlePanelView puzzlePanelView;
@@ -42,13 +42,9 @@ namespace Jigsawgram.UI
 
         private void BindCatalog()
         {
-            MenuInstallBinding.BindResources(Container, ref imageDatabase, ref resourceSettings);
-            var db = imageDatabase;
-            var settings = resourceSettings;
-
-            Container.Bind<IPuzzleCatalogProvider>().FromMethod(_ =>
-                new ScriptableCatalogProvider(db, settings.ImagesFolder)).AsSingle();
-            Container.Bind<CatalogService>().AsSingle();
+            MenuInstallBinding.BindResources(Container, imageDatabase);
+            Container.Bind<PuzzleCatalog<Sprite>>().FromMethod(ctx =>
+                ctx.Container.Resolve<PuzzleImageDatabase>().LoadCatalog()).AsSingle();
         }
 
         private void BindAccessPolicies()

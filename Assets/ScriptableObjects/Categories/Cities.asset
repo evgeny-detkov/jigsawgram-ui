@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe49d1fa8464ab98a7f86b307669369, type: 3}
+  m_Name: Cities
+  m_EditorClassIdentifier: 
+  category:
+    id: cities
+    name: Cities
+    puzzleResList:
+    - id: 1
+      viewSprite: {fileID: 21300000, guid: e2a0bf8f8655488488b92a1816b86584, type: 3}
+      accessType: 0
+      price: 0
+    - id: 2
+      viewSprite: {fileID: 21300000, guid: ea138e103e028be4e84f7712611f30fe, type: 3}
+      accessType: 1
+      price: 0.99
+    - id: 3
+      viewSprite: {fileID: 21300000, guid: e96e13c495a745140afcd752c14460ce, type: 3}
+      accessType: 1
+      price: 0.99
+    - id: 4
+      viewSprite: {fileID: 21300000, guid: 75e67a9ea8878b14399bcd281de75272, type: 3}
+      accessType: 0
+      price: 0
+    - id: 5
+      viewSprite: {fileID: 21300000, guid: 92185c648257dff4b9a2dd9dd4660964, type: 3}
+      accessType: 2
+      price: 0
+    - id: 6
+      viewSprite: {fileID: 21300000, guid: 4da076e6a1005d349af61fd51acf3115, type: 3}
+      accessType: 0
+      price: 0
+    - id: 7
+      viewSprite: {fileID: 21300000, guid: 42f3d759ef672764890e27c3b1479bf8, type: 3}
+      accessType: 2
+      price: 0
+    - id: 8
+      viewSprite: {fileID: 21300000, guid: fcec05e0f6ea10e44830dc95176db162, type: 3}
+      accessType: 0
+      price: 0
+    - id: 9
+      viewSprite: {fileID: 21300000, guid: a7b1f7bd2ba9ff7489c34455e1658c7b, type: 3}
+      accessType: 0
+      price: 0
+    - id: 10
+      viewSprite: {fileID: 21300000, guid: 11a261e13d0cf9a47bf1d3a0397f37f3, type: 3}
+      accessType: 1
+      price: 5.49

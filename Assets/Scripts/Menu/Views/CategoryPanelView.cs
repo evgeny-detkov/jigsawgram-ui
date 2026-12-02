@@ -1,3 +1,4 @@
+using Jigsawgram.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace Jigsawgram.UI
         [SerializeField] private GameObject categoryPrefab;
 
         private UiViewPool<CategoryItemView> _pool;
-        private Action<PuzzleCategoryModel> _onCategorySelected;
+        private Action<PuzzleCategory<Sprite>> _onCategorySelected;
 
         public string Id => windowId;
         public bool IsOverlay => false;
@@ -22,7 +23,7 @@ namespace Jigsawgram.UI
 
         public RectTransform CategoryPanel => categoryPanel;
 
-        public void Bind(Action<PuzzleCategoryModel> onCategorySelected)
+        public void Bind(Action<PuzzleCategory<Sprite>> onCategorySelected)
         {
             _onCategorySelected = onCategorySelected;
         }
@@ -32,7 +33,7 @@ namespace Jigsawgram.UI
             if (categoryPanel != null) categoryPanel.gameObject.SetActive(isActive);
         }
 
-        public void RenderCategories(IEnumerable<PuzzleCategoryModel> categories)
+        public void RenderCategories(IEnumerable<PuzzleCategory<Sprite>> categories)
         {
             EnsurePool();
             if (_pool == null) return;
@@ -47,7 +48,7 @@ namespace Jigsawgram.UI
                 var rect = view.transform as RectTransform;
                 if (rect != null) rect.localScale = Vector3.one;
 
-                var viewSprite = category.ViewSprite;
+                var viewSprite = category.Preview;
                 view.Render(category.Name, viewSprite, () => _onCategorySelected?.Invoke(category));
             }
         }

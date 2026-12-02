@@ -1,4 +1,3 @@
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
@@ -8,7 +7,7 @@ namespace Jigsawgram.UI
     {
         [Inject] private MenuPresenter _menuPresenter;
 
-        private async UniTaskVoid Start()
+        private void Start()
         {
             if (_menuPresenter == null)
             {
@@ -24,7 +23,7 @@ namespace Jigsawgram.UI
                 return;
             }
 
-            await _menuPresenter.InitializeAsync();
+            _menuPresenter.Initialize();
         }
     }
 }

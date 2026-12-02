@@ -1,0 +1,13 @@
+{
+    "name": "Jigsawgram.PlayModeTests",
+    "references": [
+        "Jigsawgram.Application",
+        "Jigsawgram.Core",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Zenject"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

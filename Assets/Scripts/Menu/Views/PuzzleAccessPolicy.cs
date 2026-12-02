@@ -1,16 +1,18 @@
+using UnityEngine;
+using Jigsawgram.Core;
 namespace Jigsawgram.UI
 {
     public interface IPuzzleAccessPolicy
     {
         PuzzleAccessType Type { get; }
-        PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle);
+        PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle);
     }
 
     public class FreeAccessPolicy : IPuzzleAccessPolicy
     {
         public PuzzleAccessType Type => PuzzleAccessType.Free;
 
-        public PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle)
+        public PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle)
         {
             var body = $"Start puzzle from \"{category?.Name}\". Press to play.";
             return new PuzzleAccessViewData(body, "Play");
@@ -21,7 +23,7 @@ namespace Jigsawgram.UI
     {
         public PuzzleAccessType Type => PuzzleAccessType.Ads;
 
-        public PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle)
+        public PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle)
         {
             return new PuzzleAccessViewData("Watch a short ad to unlock this puzzle.", "Watch Ad");
         }
@@ -31,7 +33,7 @@ namespace Jigsawgram.UI
     {
         public PuzzleAccessType Type => PuzzleAccessType.Paywall;
 
-        public PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle)
+        public PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle)
         {
             var price = puzzle != null ? puzzle.Price : 0;
             return new PuzzleAccessViewData($"This puzzle is paid. Pay {price}$ or pick another one.", $"Pay {price}$");
@@ -42,7 +44,7 @@ namespace Jigsawgram.UI
     {
         public PuzzleAccessType Type => PuzzleAccessType.Free;
 
-        public PuzzleAccessViewData Build(PuzzleCategoryModel category, PuzzleModel puzzle)
+        public PuzzleAccessViewData Build(PuzzleCategory<Sprite> category, Puzzle<Sprite> puzzle)
         {
             return new PuzzleAccessViewData("Puzzle unavailable.", "OK");
         }
